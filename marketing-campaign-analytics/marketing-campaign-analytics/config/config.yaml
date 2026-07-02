@@ -1,0 +1,36 @@
+# =====================================================
+# Marketing Campaign Analytics - Project Configuration
+# =====================================================
+# Central configuration for paths, database, logging and
+# analytical parameters. Values can be overridden with
+# environment variables (see .env.example).
+
+project:
+  name: "Marketing Campaign Analytics"
+  version: "1.0.0"
+
+data:
+  raw_path: "data/raw/marketing_campaign.csv"
+  processed_path: "data/processed/customers_clean.csv"
+  separator: "\t"          # Kaggle iFood dataset is tab-separated
+  encoding: "utf-8"
+
+database:
+  path: "data/marketing.db"
+  table_name: "customers"
+
+analysis:
+  reference_year: 2015       # dataset was collected ~2014-2015
+  max_customer_age: 100      # rows above this age are treated as outliers
+  max_income: 600000         # income outlier cap (dataset max valid ~162k)
+  rfm_segments: 4            # quartile-based RFM scoring
+
+reports:
+  figures_dir: "reports/figures"
+  dashboard_path: "reports/dashboard.html"
+  kpi_export_path: "reports/kpi_summary.csv"
+
+logging:
+  level: "INFO"
+  file: "logs/pipeline.log"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
